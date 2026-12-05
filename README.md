@@ -1,25 +1,35 @@
-# Memory Built-In Self-Test (MBIST) Using Verilog
+# SRAM Memory Built-In Self-Test (MBIST) Using Verilog
+
+**Design and Implementation of an SRAM Memory Built-In Self-Test Architecture Using the March mSR+ Algorithm**
+
+---
 
 ## 1. Project Overview
 
 Memory Built-In Self-Test (MBIST) is a technique used to test memory circuits automatically without requiring external testing equipment.
 
-This project implements an MBIST architecture using Verilog HDL to test an SRAM memory and identify different types of memory faults.
+This project implements an SRAM Memory Built-In Self-Test architecture using Verilog HDL based on the March mSR+ algorithm.
 
-The design includes a BIST controller, pattern generator, SRAM memory model, fault injection mechanism, and test result checking.
+The design tests a 16 × 8 SRAM memory and identifies different types of memory faults through automatic read and write operations, fault injection and data comparison.
 
-## 2. Objectives
+The project covers RTL design, simulation, synthesis and physical layout implementation.
+
+## 2. Project Objectives
 
 - To design an MBIST architecture using Verilog HDL.
-- To perform automatic SRAM testing.
-- To generate test patterns for memory testing.
-- To inject different types of faults into the memory.
+- To implement the March mSR+ memory test algorithm.
+- To perform automatic testing of a 16 × 8 SRAM.
+- To generate test patterns and memory addresses.
+- To introduce different memory faults using a fault-injection model.
 - To detect faults by comparing expected and actual memory data.
-- To verify the functionality through simulation.
+- To verify the design through simulation.
+- To perform synthesis and physical layout implementation.
 
 ## 3. Project Architecture
 
-The MBIST architecture consists of eight main functional blocks connected through the top module `mbist_top`. These blocks work together to perform automatic SRAM testing using the March mSR+ algorithm.
+The MBIST architecture consists of eight main functional blocks connected through the top module `mbist_top`.
+
+These blocks work together to perform automatic SRAM testing using the March mSR+ algorithm.
 
 ### Major Components
 
@@ -39,65 +49,145 @@ The MBIST architecture consists of eight main functional blocks connected throug
 
 8. **Test Mode Controller (`test_mode_ctrl`):** Selects between normal functional memory operation and MBIST testing operation.
 
-### Memory and Fault Injection
+### SRAM Memory
 
-- **SRAM Memory:** A 16 × 8 SRAM model is connected externally to the MBIST top module for memory read and write operations.
-- **Fault Injection Model:** Introduces different memory faults during simulation to verify the fault detection capability of the MBIST design.
+A 16 × 8 SRAM memory model is connected externally to the MBIST top module through memory control and data signals.
 
-### MBIST Architecture Block Diagram
+### Fault Injection Model
+
+The fault-injection SRAM model introduces different memory faults during simulation to verify the fault-detection capability of the MBIST design.
+
+### MBIST Functional Block Diagram
 
 ![MBIST Architecture](mbist_architecture.png)
 
-## 4. Fault Models
+## 4. Memory Fault Models
 
-The project supports the following fault models:
+The project implements six memory fault models:
 
-- Stuck-at-0 Fault
-- Stuck-at-1 Fault
-- Transition Fault (0 to 1)
-- Transition Fault (1 to 0)
-- Deceptive Read Destructive Fault (DRDF)
-- Coupling Fault (CFin)
+1. **Stuck-at-0 (SAF0):** A memory bit always returns 0.
+2. **Stuck-at-1 (SAF1):** A memory bit always returns 1.
+3. **Transition Fault (0 to 1):** A memory bit cannot change from 0 to 1.
+4. **Transition Fault (1 to 0):** A memory bit cannot change from 1 to 0.
+5. **Deceptive Read Destructive Fault (DRDF):** A read operation returns the correct value but changes the stored bit, affecting subsequent reads.
+6. **Inversion Coupling Fault (CFin):** A change in one memory cell causes another memory cell to invert.
 
-## 5. Technologies Used
+These faults are introduced using the fault-injection SRAM model to verify the MBIST fault-detection mechanism.
+
+## 5. Technologies and Tools Used
+
+### Hardware Description and Design
 
 - Verilog HDL
 - SRAM Memory Modelling
 - Finite State Machines (FSM)
-- March Memory Test Algorithm
+- March mSR+ Memory Test Algorithm
 - Digital Logic Design
-- Simulation and Verification
 
-## 6. Files Included
+### EDA Tools
 
-| File | Description |
+- **Xilinx Vivado:** RTL simulation and synthesis.
+- **Cadence Genus:** Logic synthesis.
+- **Cadence Innovus:** Physical design and layout implementation.
+
+## 6. Project Files
+
+| File Name | Description |
 |---|---|
-| sram.v | Main Verilog design containing SRAM, fault injection, and MBIST-related modules |
-| sram_tb.v | Testbench used for simulation and verification |
-| mbist_top_layout.png | MBIST design layout |
-| mbist_top_layout.gif | MBIST layout visualization |
+| `sram.v` | Main Verilog source containing MBIST modules, SRAM and fault-injection model |
+| `sram_tb.v` | Testbench for simulation and verification |
+| `mbist_architecture.png` | Functional MBIST block diagram |
+| `mbist_top_layout.png` | Physical layout of the MBIST design |
+| `mbist_top_layout.gif` | Physical layout visualization |
+| `MBIST_March_mSR_Plus_Project_Report.pdf` | Complete project documentation |
 
 ## 7. Working Principle
 
+The MBIST operation follows these steps:
+
 1. The BIST controller receives the test start signal.
-2. The pattern generator generates the required test patterns.
-3. The controller performs read and write operations on SRAM.
-4. Faults can be injected into the memory to simulate faulty conditions.
+2. The pattern generator generates the required March mSR+ test operations.
+3. The address generator provides ascending or descending memory addresses.
+4. The controller performs the required read and write operations on SRAM.
 5. The comparator checks the actual memory output against the expected data.
-6. The test sequence continues until all required operations are completed.
+6. If a mismatch occurs, the fault logger records the failure address and test step.
+7. The status monitor tracks the testing process and indicates completion.
+8. The pass/fail indicator provides the final test result.
 
-## 8. Physical Layout Diagram
+## 8. Physical Design and Layout
 
-![MBIST Architecture](mbist_top_layout.png)
+After RTL design and synthesis, the MBIST design was taken through physical design using Cadence Innovus.
 
-## 9. Conclusion
+The following image shows the physical layout of the MBIST design, including the placement of circuit components, routing layers and interconnections.
 
-This project demonstrates the implementation of Memory Built-In Self-Test using Verilog HDL. It provides an approach for automatically testing SRAM memory and identifying different fault conditions using memory test patterns.
+### Physical Layout Diagram
 
-The project helps understand memory testing, fault modelling, FSM-based control, and digital design verification.
+![MBIST Physical Layout](mbist_top_layout.png)
 
-## 10. Project Report
+### Layout Visualization
 
-The complete project documentation is available below:
+![MBIST Layout Visualization](mbist_top_layout.gif)
+
+## 9. Simulation and Implementation Results
+
+The design was verified using Verilog simulation.
+
+### Simulation Results
+
+- The fault-free SRAM memory passed the MBIST test.
+- All six injected fault types were detected in the tested fault scenarios.
+- The first failure address and failure step were recorded.
+- The total number of detected mismatches was counted.
+- The complete March mSR+ test was performed in 896 clock cycles.
+
+### Synthesis Results
+
+- RTL synthesis was performed using Xilinx Vivado.
+- Logic synthesis was performed using Cadence Genus.
+- The synthesised design contained 284 cells.
+- Reported area: 571.824 library units.
+- Reported power: 63.36 µW.
+- Positive timing slack: 193 ps at a 2000 ps clock constraint.
+
+### Physical Design Results
+
+- Physical layout was completed using Cadence Innovus.
+- The design completed physical layout implementation without DRC violations.
+
+**Note:** The fault-detection results correspond to the six injected fault cases tested in this project. They do not represent complete memory fault coverage.
+
+## 10. Conclusion
+
+This project demonstrates the design and implementation of a Memory Built-In Self-Test architecture for SRAM using Verilog HDL and the March mSR+ algorithm.
+
+The design integrates an FSM-based BIST controller, pattern generator, address generator, data comparator and other supporting modules to perform automatic memory testing.
+
+Simulation results demonstrate the detection of six injected memory fault types. The design was also synthesised and taken through physical layout implementation.
+
+The project provides practical understanding of memory testing, fault modelling, RTL design, synthesis and VLSI physical design.
+
+## 11. Project Report
+
+The complete project report contains detailed information about the architecture, methodology, Verilog implementation, simulation results, synthesis results and physical design.
+
+### Complete Project Documentation
 
 [View MBIST Project Report (PDF)](MBIST_March_mSR_Plus_Project_Report.pdf)
+
+---
+
+## Project Information
+
+**Project Title:** SRAM Memory Built-In Self-Test (MBIST)
+
+**Algorithm:** March mSR+
+
+**Hardware Description Language:** Verilog HDL
+
+**Memory Size:** 16 × 8 SRAM
+
+**Simulation and Synthesis:** Xilinx Vivado
+
+**Logic Synthesis:** Cadence Genus
+
+**Physical Design:** Cadence Innovus
