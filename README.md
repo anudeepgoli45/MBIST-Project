@@ -124,9 +124,6 @@ The following image shows the physical layout of the MBIST design, including the
 
 ![MBIST Physical Layout](mbist_top_layout.png)
 
-### Layout Visualization
-
-![MBIST Layout Visualization](mbist_top_layout.gif)
 
 ## 9. Simulation and Implementation Results
 
