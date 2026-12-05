@@ -29,7 +29,7 @@ The major components of the project are:
 6. **Comparator:** Compares expected data with the actual memory output to identify errors.
 7. ### MBIST Block Diagram
 
-![MBIST Architecture](architecture_mbist)
+![MBIST Architecture](architecture_mbist.png)
 
 ## 4. Fault Models
 
