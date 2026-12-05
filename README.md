@@ -129,9 +129,6 @@ The physical layout represents the placement of circuit components, routing laye
 
 ![MBIST Physical Layout](mbist_top_layout.png)
 
-### Layout Visualization
-
-![MBIST Layout Visualization](mbist_top_layout.gif)
 
 The physical layout implementation was completed without DRC violations.
 
