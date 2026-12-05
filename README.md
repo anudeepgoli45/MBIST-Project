@@ -66,7 +66,7 @@ The project supports the following fault models:
 5. The comparator checks the actual memory output against the expected data.
 6. The test sequence continues until all required operations are completed.
 
-## 8. Architecture Diagram
+## 8. Physical Layout Diagram
 
 ![MBIST Architecture](mbist_top_layout.png)
 
