@@ -19,17 +19,34 @@ The design includes a BIST controller, pattern generator, SRAM memory model, fau
 
 ## 3. Project Architecture
 
-The major components of the project are:
+The MBIST architecture consists of eight main functional blocks connected through the top module `mbist_top`. These blocks work together to perform automatic SRAM testing using the March mSR+ algorithm.
 
-1. **BIST Controller:** Controls the overall testing sequence using different FSM states.
-2. **Pattern Generator:** Generates memory test patterns based on the March mSR+ algorithm.
-3. **SRAM Memory:** A 16 × 8 memory model used for storing and retrieving data.
-4. **Fault Injection Module:** Introduces different memory faults to verify the testing mechanism.
-5. **Test Mode Controller:** Selects between normal functional operation and BIST operation.
-6. **Comparator:** Compares expected data with the actual memory output to identify errors.
-7. ### MBIST Block Diagram
+### Major Components
 
-![MBIST Architecture](architecture_mbist.png)
+1. **BIST Controller (`bist_ctrl`):** Controls the overall testing sequence using a four-state FSM (IDLE, ISSUE, CHECK and ADV).
+
+2. **Pattern Generator (`pattern_gen`):** Generates the required read/write operations and test data (0x00 or 0xFF) according to the March mSR+ algorithm.
+
+3. **Address Generator (`addr_gen`):** Generates 4-bit memory addresses from 0 to 15 in ascending or descending order depending on the test operation.
+
+4. **Data Comparator (`data_comp`):** Compares the actual data read from SRAM with the expected data to identify memory faults.
+
+5. **Fault Logger (`fault_logger`):** Records the first failure address and failure step, and counts the total number of detected mismatches.
+
+6. **Status Monitor (`status_monitor`):** Monitors the testing process, indicates test completion and counts the busy clock cycles.
+
+7. **Pass/Fail Indicator (`pass_fail_ind`):** Generates the test completion, pass and fail signals based on the test results.
+
+8. **Test Mode Controller (`test_mode_ctrl`):** Selects between normal functional memory operation and MBIST testing operation.
+
+### Memory and Fault Injection
+
+- **SRAM Memory:** A 16 × 8 SRAM model is connected externally to the MBIST top module for memory read and write operations.
+- **Fault Injection Model:** Introduces different memory faults during simulation to verify the fault detection capability of the MBIST design.
+
+### MBIST Architecture Block Diagram
+
+![MBIST Architecture](mbist_architecture.png)
 
 ## 4. Fault Models
 
