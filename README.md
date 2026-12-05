@@ -75,3 +75,9 @@ The project supports the following fault models:
 This project demonstrates the implementation of Memory Built-In Self-Test using Verilog HDL. It provides an approach for automatically testing SRAM memory and identifying different fault conditions using memory test patterns.
 
 The project helps understand memory testing, fault modelling, FSM-based control, and digital design verification.
+
+## 10. Project Report
+
+The complete project documentation is available below:
+
+[View MBIST Project Report (PDF)](MBIST_March_mSR_Plus_Project_Report.pdf)
