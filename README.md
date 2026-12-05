@@ -27,6 +27,10 @@ The major components of the project are:
 4. **Fault Injection Module:** Introduces different memory faults to verify the testing mechanism.
 5. **Test Mode Controller:** Selects between normal functional operation and BIST operation.
 6. **Comparator:** Compares expected data with the actual memory output to identify errors.
+7. ### MBIST Block Diagram
+
+![MBIST Architecture](<img width="765" height="494" alt="architecture_mbist" src="https://github.com/user-attachments/assets/e4194000-6875-40c9-b52a-3c7651137de4" />
+)
 
 ## 4. Fault Models
 
